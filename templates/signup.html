@@ -1,0 +1,99 @@
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+.rules {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.valid { color: green; }
+.invalid { color: red; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Signup</h2>
+
+<form method="POST" onsubmit="return validatePassword()">
+  <input name="username" placeholder="Username" required>
+
+  <input id="password" name="password" type="password" placeholder="Password" required onkeyup="checkPassword()">
+
+  <button>Signup</button>
+</form>
+
+<p id="error" style="color:red;"></p>
+
+<div class="rules">
+  <p id="length" class="invalid">❌ At least 8 characters</p>
+  <p id="upper" class="invalid">❌ One uppercase letter</p>
+  <p id="special" class="invalid">❌ One special character</p>
+</div>
+
+<br>
+<a href="/login">Login</a>
+
+</div>
+
+<script>
+function checkPassword() {
+    const password = document.getElementById("password").value;
+
+    const length = document.getElementById("length");
+    const upper = document.getElementById("upper");
+    const special = document.getElementById("special");
+
+    // Length check
+    if (password.length >= 8) {
+        length.classList.remove("invalid");
+        length.classList.add("valid");
+        length.innerText = "✔ At least 8 characters";
+    } else {
+        length.classList.remove("valid");
+        length.classList.add("invalid");
+        length.innerText = "❌ At least 8 characters";
+    }
+
+    // Uppercase check
+    if (/[A-Z]/.test(password)) {
+        upper.classList.remove("invalid");
+        upper.classList.add("valid");
+        upper.innerText = "✔ One uppercase letter";
+    } else {
+        upper.classList.remove("valid");
+        upper.classList.add("invalid");
+        upper.innerText = "❌ One uppercase letter";
+    }
+
+    // Special char check
+    if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+        special.classList.remove("invalid");
+        special.classList.add("valid");
+        special.innerText = "✔ One special character";
+    } else {
+        special.classList.remove("valid");
+        special.classList.add("invalid");
+        special.innerText = "❌ One special character";
+    }
+}
+
+function validatePassword() {
+    const password = document.getElementById("password").value;
+
+    if (password.length < 8 ||
+        !/[A-Z]/.test(password) ||
+        !/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+
+        document.getElementById("error").innerText = "Please meet all password requirements.";
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>
